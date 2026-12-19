@@ -1,0 +1,35 @@
+# macOS
+.DS_Store
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Build and distribution output (app bundle, DMG) from scripts/bundle.sh and scripts/make-dmg.sh
+build/
+*.dmg
+Resources/AppIcon.iconset/
+
+# Xcode
+*.xcodeproj
+xcuserdata/
+DerivedData/
+
+# Editors / tools
+.idea/
+.vscode/
+.claude/
+
+# Signing material and local secrets
+*.p12
+*.cer
+*.provisionprofile
+.env
+.env.*
+.envrc
+/Config/Local.env
+
+# Private working notes (AI-generated specs and plans)
+docs/superpowers/
+.superpowers/
+CLAUDE.local.md
