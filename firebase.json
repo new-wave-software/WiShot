@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "site": "wishot",
+    "public": "site",
+    "ignore": ["firebase.json", "**/.*"]
+  }
+}
