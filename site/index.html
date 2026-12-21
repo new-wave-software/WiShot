@@ -3,25 +3,194 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WiShot: screenshot and annotation tool for macOS</title>
-<meta name="description" content="WiShot is a screenshot and annotation tool for macOS. Press ⇧⌘9, drag over an area, draw on it, and copy or save. Free, open source, and it never goes online.">
+<title>WiShot: Free Screenshot &amp; Annotation Tool for Mac (Open Source)</title>
+<meta name="description" content="WiShot is a free, open-source screenshot and annotation tool for macOS. Press ⇧⌘9, drag over an area, add arrows, boxes, highlights and text, then copy or save. No uploads, no account.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://new-wave-software.github.io/WiShot/">
 <meta name="theme-color" content="#0d0d14">
-<meta property="og:title" content="WiShot: screenshot and annotation tool for macOS">
-<meta property="og:description" content="Select. Mark up. Copy. A free, open-source screenshot tool that keeps your screenshots on your Mac.">
+<meta name="color-scheme" content="dark">
+<meta name="author" content="New Wave Software">
+<meta name="application-name" content="WiShot">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
 <meta property="og:type" content="website">
-<link rel="icon" type="image/png" href="favicon.png">
+<meta property="og:site_name" content="WiShot">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://new-wave-software.github.io/WiShot/">
+<meta property="og:title" content="WiShot: free screenshot and annotation tool for Mac">
+<meta property="og:description" content="Select. Mark up. Copy. A free, open-source screenshot tool that keeps your screenshots on your Mac.">
+<meta property="og:image" content="https://new-wave-software.github.io/WiShot/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="WiShot: Select. Mark up. Copy. Free, open-source screenshot and annotation tool for macOS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="WiShot: free screenshot and annotation tool for Mac">
+<meta name="twitter:description" content="Select. Mark up. Copy. A free, open-source screenshot tool that keeps your screenshots on your Mac.">
+<meta name="twitter:image" content="https://new-wave-software.github.io/WiShot/og-image.png">
+<meta name="twitter:image:alt" content="WiShot: Select. Mark up. Copy.">
+
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://new-wave-software.github.io/WiShot/#org",
+   "name": "New Wave Software",
+   "url": "https://github.com/new-wave-software",
+   "logo": "https://new-wave-software.github.io/WiShot/icon-512.png"
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://new-wave-software.github.io/WiShot/#website",
+   "url": "https://new-wave-software.github.io/WiShot/",
+   "name": "WiShot",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://new-wave-software.github.io/WiShot/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://new-wave-software.github.io/WiShot/#app",
+   "name": "WiShot",
+   "description": "A free, open-source screenshot and annotation tool for macOS. Select an area, mark it up with pen, line, arrow, rectangle, marker and text tools, then copy or save. No network connections.",
+   "url": "https://new-wave-software.github.io/WiShot/",
+   "applicationCategory": "UtilitiesApplication",
+   "applicationSubCategory": "Screenshot",
+   "operatingSystem": "macOS 14 or later",
+   "softwareVersion": "1.0.0",
+   "softwareRequirements": "macOS 14 Sonoma or later",
+   "downloadUrl": "https://github.com/new-wave-software/WiShot/releases/latest",
+   "installUrl": "https://github.com/new-wave-software/WiShot/releases/latest",
+   "releaseNotes": "https://github.com/new-wave-software/WiShot/blob/main/CHANGELOG.md",
+   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "isAccessibleForFree": true,
+   "image": "https://new-wave-software.github.io/WiShot/og-image.png",
+   "screenshot": "https://new-wave-software.github.io/WiShot/og-image.png",
+   "author": {
+    "@id": "https://new-wave-software.github.io/WiShot/#org"
+   },
+   "publisher": {
+    "@id": "https://new-wave-software.github.io/WiShot/#org"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "featureList": [
+    "Area screenshot with a global hotkey (⇧⌘9)",
+    "Pen, Line, Arrow, Rectangle, Marker and Text annotation tools",
+    "Red, green and blue colors",
+    "Undo and redo",
+    "Copy to clipboard, Save as, or quick save to a folder",
+    "Rebindable hotkey or single-tap right Option key",
+    "URL scheme: open wishot://capture",
+    "No network connections, analytics or accounts"
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "WiShot source code",
+   "codeRepository": "https://github.com/new-wave-software/WiShot",
+   "programmingLanguage": "Swift",
+   "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+   "targetProduct": {
+    "@id": "https://new-wave-software.github.io/WiShot/#app"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://new-wave-software.github.io/WiShot/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is WiShot free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. WiShot is free and open-source software under the GPLv3. There is no paid tier, trial, account or sign-up."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which versions of macOS does WiShot support?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "WiShot runs on macOS 14 Sonoma or later."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does WiShot upload my screenshots?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. WiShot makes no network connections: no uploads, analytics, crash reporting or accounts. Screenshots go to the clipboard or to the folder you choose, and nowhere else."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How is WiShot different from the built-in macOS screenshot tool?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "With the built-in tool you capture first and open Markup afterwards. In WiShot you select an area and draw arrows, boxes, highlights and text on it in place, then copy it with ⌘C or Return. The whole capture stays on the keyboard."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How do I annotate a screenshot on a Mac with WiShot?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Press ⇧⌘9 and drag over an area. Pick Pen (P), Line (L), Arrow (A), Rectangle (R), Marker (M) or Text (T) and a color, draw on the selection, then press ⌘C to copy or ⌘S to save."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I change the screenshot shortcut?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Rebind the capture hotkey in Preferences, or turn on a single tap of the right Option key. You can also start a capture from a script or Terminal with open wishot://capture."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why does WiShot need Screen Recording permission?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "macOS requires the Screen Recording permission for any app that captures the screen. It is the only permission WiShot asks for."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "macOS says WiShot can’t be opened. What do I do?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Open System Settings → Privacy & Security, scroll down and click Open Anyway next to the WiShot message. The README on GitHub has more details."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header wrap">
-  <a class="brand" href="./"><img src="icon.png" alt="" width="40" height="40">WiShot</a>
+  <a class="brand" href="./"><img src="icon-80.png" alt="" width="40" height="40">WiShot</a>
   <nav class="site-nav" aria-label="Main">
     <a href="#tools">Tools</a>
     <a href="#shortcuts">Shortcuts</a>
     <a href="#privacy">Privacy</a>
+    <a href="#faq">FAQ</a>
     <a href="https://github.com/new-wave-software/WiShot">GitHub</a>
     <a class="button small" href="https://github.com/new-wave-software/WiShot/releases/latest">Download</a>
   </nav>
@@ -30,6 +199,7 @@
 <main id="main">
 
 <section class="hero wrap">
+  <p class="eyebrow">[ FREE SCREENSHOT TOOL FOR MAC ]</p>
   <div class="bracketed">
     <h1><span>Select.</span><span>Mark up.</span><span>Copy.</span></h1>
   </div>
@@ -127,6 +297,47 @@
   </ol>
   <a class="button" href="https://github.com/new-wave-software/WiShot/releases/latest">Download for macOS</a>
   <p class="fineprint">If macOS blocks the first launch, open System Settings → Privacy &amp; Security and click Open Anyway. The <a href="https://github.com/new-wave-software/WiShot#install">README</a> has the details, and instructions for building from source.</p>
+</section>
+
+<section id="faq" class="section faq wrap">
+  <div class="section-head">
+    <p class="eyebrow">[ FAQ ]</p>
+    <h2>Questions, answered.</h2>
+  </div>
+  <div class="faq-list">
+    <details>
+      <summary><h3>Is WiShot free?</h3></summary>
+      <p>Yes. WiShot is free and open-source software under the GPLv3. There is no paid tier, trial, account or sign-up.</p>
+    </details>
+    <details>
+      <summary><h3>Which versions of macOS does WiShot support?</h3></summary>
+      <p>WiShot runs on macOS 14 Sonoma or later.</p>
+    </details>
+    <details>
+      <summary><h3>Does WiShot upload my screenshots?</h3></summary>
+      <p>No. WiShot makes no network connections: no uploads, analytics, crash reporting or accounts. Screenshots go to the clipboard or to the folder you choose, and nowhere else.</p>
+    </details>
+    <details>
+      <summary><h3>How is WiShot different from the built-in macOS screenshot tool?</h3></summary>
+      <p>With the built-in tool you capture first and open Markup afterwards. In WiShot you select an area and draw arrows, boxes, highlights and text on it in place, then copy it with ⌘C or Return. The whole capture stays on the keyboard.</p>
+    </details>
+    <details>
+      <summary><h3>How do I annotate a screenshot on a Mac with WiShot?</h3></summary>
+      <p>Press ⇧⌘9 and drag over an area. Pick Pen (P), Line (L), Arrow (A), Rectangle (R), Marker (M) or Text (T) and a color, draw on the selection, then press ⌘C to copy or ⌘S to save.</p>
+    </details>
+    <details>
+      <summary><h3>Can I change the screenshot shortcut?</h3></summary>
+      <p>Yes. Rebind the capture hotkey in Preferences, or turn on a single tap of the right Option key. You can also start a capture from a script or Terminal with <code>open wishot://capture</code>.</p>
+    </details>
+    <details>
+      <summary><h3>Why does WiShot need Screen Recording permission?</h3></summary>
+      <p>macOS requires the Screen Recording permission for any app that captures the screen. It is the only permission WiShot asks for.</p>
+    </details>
+    <details>
+      <summary><h3>macOS says WiShot can’t be opened. What do I do?</h3></summary>
+      <p>Open System Settings → Privacy &amp; Security, scroll down and click Open Anyway next to the WiShot message. The README on GitHub has more details.</p>
+    </details>
+  </div>
 </section>
 
 </main>
