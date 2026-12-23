@@ -6,6 +6,7 @@ import ServiceManagement
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem!
     private let hotKeys = HotKeyManager()
+    private let rightCommand = RightCommandMonitor()
     private let settings = Settings.shared
     private var session: CaptureSession?
     private var preferences: PreferencesWindowController?
@@ -15,9 +16,30 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         setupStatusItem()
         hotKeys.handler = { [weak self] in self?.takeScreenshot() }
+        rightCommand.handler = { [weak self] in self?.takeScreenshot() }
         registerHotKey()
         reapplyKeyRemapIfNeeded()
         ScreenGrabber.warmUp()
+        DispatchQueue.main.async { [weak self] in self?.introduceRightCommandTapIfNeeded() }
+    }
+
+    /// Once, on first launch: tell the user a tap on right ⌘ takes a screenshot, since it is on by default.
+    private func introduceRightCommandTapIfNeeded() {
+        guard !settings.rightCommandTapIntroduced else { return }
+        settings.rightCommandTapIntroduced = true
+        guard settings.rightCommandTap else { return }
+        NSApp.activate(ignoringOtherApps: true)
+        let alert = NSAlert()
+        alert.messageText = "Tap right ⌘ to take a screenshot"
+        alert.informativeText = """
+            A quick tap on the right Command key, on its own, starts a capture. It still works as Command \
+            in shortcuts like ⌘C. \(settings.hotKeyDisplayName) works too.
+
+            You can turn this off in Preferences.
+            """
+        alert.addButton(withTitle: "Got It")
+        alert.addButton(withTitle: "Open Preferences")
+        if alert.runModal() == .alertSecondButtonReturn { showPreferences() }
     }
 
     /// hidutil mappings do not survive a reboot; the LaunchAgent normally restores them, this is the belt to its braces.
@@ -51,7 +73,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             let image = NSImage(systemSymbolName: "camera.viewfinder", accessibilityDescription: "WiShot")
             image?.isTemplate = true
             button.image = image
-            button.toolTip = "WiShot — \(settings.hotKeyDisplayName) to take a screenshot"
         }
         let menu = NSMenu()
         takeItem = NSMenuItem(title: "Take Screenshot", action: #selector(takeScreenshotAction), keyEquivalent: "")
@@ -74,7 +95,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private func updateHotKeyTitle() {
         takeItem.title = "Take Screenshot\t\(settings.hotKeyDisplayName)"
-        statusItem.button?.toolTip = "WiShot — \(settings.hotKeyDisplayName) to take a screenshot"
+        statusItem.button?.toolTip = "WiShot — \(settings.captureShortcutsDisplayName) to take a screenshot"
     }
 
     // MARK: Hotkey
@@ -86,6 +107,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             alert.informativeText = "Another app may already use it. Choose a different shortcut in Preferences."
             alert.runModal()
         }
+        rightCommand.isEnabled = settings.rightCommandTap
         updateHotKeyTitle()
     }
 
@@ -144,7 +166,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.orderFrontStandardAboutPanel(options: [
             .applicationName: "WiShot",
             .applicationVersion: WiShotCoreVersion.string,
-            .credits: NSAttributedString(string: "A screenshot and annotation tool for macOS.\nPress \(settings.hotKeyDisplayName) to capture an area."),
+            .credits: NSAttributedString(string: "A screenshot and annotation tool for macOS.\nPress \(settings.captureShortcutsDisplayName) to capture an area."),
         ])
     }
 

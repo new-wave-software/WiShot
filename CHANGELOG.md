@@ -6,6 +6,16 @@ Notable changes to WiShot. Versions follow the app's marketing version.
 
 Nothing yet.
 
+## 1.1.0
+
+### Capture
+
+- A quick tap on the right Command key, on its own, starts a capture. On by
+  default; right ⌘ still works in shortcuts, and nothing is remapped. WiShot
+  says so once on first launch, and Preferences turns it off
+- Clicking outside a selection now copies it and closes the overlay by default.
+  Preferences turns it off
+
 ## 1.0.0
 
 The first public version.

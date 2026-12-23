@@ -48,6 +48,8 @@ public final class Settings {
         static let rightOptionRemap = "rightOptionRemap"
         static let copyOnClickOutside = "copyOnClickOutside"
         static let captureCursorScreenOnly = "captureCursorScreenOnly"
+        static let rightCommandTap = "rightCommandTap"
+        static let rightCommandTapIntroduced = "rightCommandTapIntroduced"
     }
 
     /// The user chose to remap right Option to F13 and use it as the hotkey.
@@ -56,9 +58,21 @@ public final class Settings {
         set { defaults.set(newValue, forKey: Keys.rightOptionRemap) }
     }
 
-    /// Clicking outside an existing selection copies it and closes the overlay instead of starting a new one.
+    /// A lone tap on the right Command key starts a capture. On by default.
+    public var rightCommandTap: Bool {
+        get { defaults.object(forKey: Keys.rightCommandTap) as? Bool ?? true }
+        set { defaults.set(newValue, forKey: Keys.rightCommandTap) }
+    }
+
+    /// The user has been told about the right Command tap (shown once, on first launch).
+    public var rightCommandTapIntroduced: Bool {
+        get { defaults.bool(forKey: Keys.rightCommandTapIntroduced) }
+        set { defaults.set(newValue, forKey: Keys.rightCommandTapIntroduced) }
+    }
+
+    /// Clicking outside an existing selection copies it and closes the overlay instead of starting a new one. On by default.
     public var copyOnClickOutside: Bool {
-        get { defaults.bool(forKey: Keys.copyOnClickOutside) }
+        get { defaults.object(forKey: Keys.copyOnClickOutside) as? Bool ?? true }
         set { defaults.set(newValue, forKey: Keys.copyOnClickOutside) }
     }
 
@@ -71,6 +85,11 @@ public final class Settings {
     /// Human-readable hotkey, naming the right Option key when the remap is in use.
     public var hotKeyDisplayName: String {
         rightOptionRemap && hotKey == .rightOption ? "Right ⌥" : hotKey.displayString
+    }
+
+    /// Every way to start a capture, for tooltips and the About panel: "⇧⌘9 or right ⌘".
+    public var captureShortcutsDisplayName: String {
+        rightCommandTap ? "\(hotKeyDisplayName) or right ⌘" : hotKeyDisplayName
     }
 
     public var hotKey: HotKeyCombo {

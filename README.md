@@ -45,7 +45,9 @@ then relaunch it once.
 ## Using WiShot
 
 Change the hotkey, quick-save folder and launch-at-login in **Preferences…**
-from the menu-bar icon. **Use the right Option key as the hotkey** remaps right
+from the menu-bar icon. A quick tap on the **right Command** key, on its own,
+also starts a capture (on by default; right ⌘ keeps working in shortcuts like
+⌘C, and WiShot tells you about it on first launch). **Use the right Option key as the hotkey** remaps right
 Option to F13 at the system level with `hidutil` (no Accessibility permission
 needed) and installs a small LaunchAgent so the remap survives reboots; turn the
 switch off to restore the key. `open wishot://capture` starts a capture from the
@@ -53,7 +55,7 @@ command line.
 
 | Action | Keys |
 | --- | --- |
-| Start capture | ⇧⌘9, or a single tap on right Option (Preferences) |
+| Start capture | ⇧⌘9, a tap on right ⌘, or a single tap on right Option (Preferences) |
 | Pen / Line / Arrow / Rectangle / Marker / Text | P / L / A / R / M / T (again to drop the tool) |
 | Copy | ⌘C or Return |
 | Save as… / Quick save | ⌘S / ⇧⌘S |

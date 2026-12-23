@@ -40,6 +40,7 @@ final class PreferencesModel: ObservableObject {
     @Published var hotKey: HotKeyCombo { didSet { settings.hotKey = hotKey; onHotKeyChange() } }
     @Published var useRightOption: Bool { didSet { if useRightOption != oldValue { applyRightOption() } } }
     @Published var remapError: String?
+    @Published var rightCommandTap: Bool { didSet { settings.rightCommandTap = rightCommandTap; onHotKeyChange() } }
     @Published var copyOnClickOutside: Bool { didSet { settings.copyOnClickOutside = copyOnClickOutside } }
     @Published var captureCursorScreenOnly: Bool { didSet { settings.captureCursorScreenOnly = captureCursorScreenOnly } }
     @Published var saveDirectory: URL? { didSet { settings.lastSaveDirectory = saveDirectory } }
@@ -51,6 +52,7 @@ final class PreferencesModel: ObservableObject {
         self.onHotKeyChange = onHotKeyChange
         hotKey = settings.hotKey
         useRightOption = settings.rightOptionRemap
+        rightCommandTap = settings.rightCommandTap
         copyOnClickOutside = settings.copyOnClickOutside
         captureCursorScreenOnly = settings.captureCursorScreenOnly
         saveDirectory = settings.lastSaveDirectory
@@ -73,6 +75,7 @@ final class PreferencesModel: ObservableObject {
         } catch {
             remapError = error.localizedDescription
             useRightOption = settings.rightOptionRemap
+        rightCommandTap = settings.rightCommandTap
         }
     }
 

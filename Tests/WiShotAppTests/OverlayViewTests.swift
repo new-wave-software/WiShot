@@ -19,7 +19,9 @@ final class OverlayViewTests: XCTestCase {
         let suite = "com.new-wave-software.WiShot.apptests"
         let defaults = UserDefaults(suiteName: suite)!
         defaults.removePersistentDomain(forName: suite)
-        session = CaptureSession(captures: [capture], settings: WiShotCore.Settings(defaults: defaults))
+        let settings = WiShotCore.Settings(defaults: defaults)
+        settings.copyOnClickOutside = false // most tests drag new selections; the click-outside test turns it on
+        session = CaptureSession(captures: [capture], settings: settings)
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 400, height: 300), styleMask: .borderless, backing: .buffered, defer: false)
         view = OverlayView(frame: NSRect(x: 0, y: 0, width: 400, height: 300), capture: capture, session: session)
         window.contentView = view
@@ -163,7 +165,7 @@ final class OverlayViewTests: XCTestCase {
         session.onFinish = { finished = true }
         drag(from: CGPoint(x: 40, y: 40), to: CGPoint(x: 140, y: 120))
 
-        // Off by default: a click outside starts a new selection.
+        // Off: a click outside starts a new selection.
         view.mouseDown(with: mouse(.leftMouseDown, 300, 250))
         view.mouseUp(with: mouse(.leftMouseUp, 300, 250))
         XCTAssertNil(copied)

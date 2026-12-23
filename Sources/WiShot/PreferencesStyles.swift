@@ -17,7 +17,7 @@ enum PrefSection: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var items: [PrefItem] {
         switch self {
-        case .capture: [.rightOption, .hotKey, .clickOutside, .cursorScreen]
+        case .capture: [.rightCommand, .rightOption, .hotKey, .clickOutside, .cursorScreen]
         case .saving: [.folder]
         case .general: [.launchAtLogin]
         }
@@ -25,12 +25,13 @@ enum PrefSection: String, CaseIterable, Identifiable {
 }
 
 enum PrefItem: String, Identifiable {
-    case rightOption, hotKey, clickOutside, cursorScreen, folder, launchAtLogin
+    case rightCommand, rightOption, hotKey, clickOutside, cursorScreen, folder, launchAtLogin
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
+        case .rightCommand: "Tap right Command to capture"
         case .rightOption: "Use right Option as the hotkey"
         case .hotKey: "Capture hotkey"
         case .clickOutside: "Click outside to copy and close"
@@ -42,6 +43,7 @@ enum PrefItem: String, Identifiable {
 
     var symbol: String {
         switch self {
+        case .rightCommand: "command"
         case .rightOption: "option"
         case .hotKey: "keyboard"
         case .clickOutside: "cursorarrow.click.2"
@@ -53,6 +55,7 @@ enum PrefItem: String, Identifiable {
 
     @MainActor func detail(_ m: PreferencesModel) -> String {
         switch self {
+        case .rightCommand: "A quick tap on its own starts a capture; right ⌘ still works in shortcuts."
         case .rightOption:
             "Remaps right ⌥ to F13 system-wide, no extra permissions. It stops working as a modifier; left ⌥ is unaffected."
         case .hotKey:
@@ -74,6 +77,7 @@ enum PrefItem: String, Identifiable {
 
     @MainActor func toggle(_ m: PreferencesModel) -> Binding<Bool>? {
         switch self {
+        case .rightCommand: Binding { m.rightCommandTap } set: { m.rightCommandTap = $0 }
         case .rightOption: Binding { m.useRightOption } set: { m.useRightOption = $0 }
         case .clickOutside: Binding { m.copyOnClickOutside } set: { m.copyOnClickOutside = $0 }
         case .cursorScreen: Binding { m.captureCursorScreenOnly } set: { m.captureCursorScreenOnly = $0 }

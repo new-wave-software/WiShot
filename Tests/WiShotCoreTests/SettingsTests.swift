@@ -10,21 +10,29 @@ final class SettingsTests: XCTestCase {
         XCTAssertEqual(s.hotKey, HotKeyCombo(keyCode: 25, modifiers: [.command, .shift])) // ⌘⇧9
         XCTAssertEqual(s.hotKey.displayString, "⇧⌘9")
         XCTAssertEqual(s.lastColor, .red)
-        XCTAssertFalse(s.copyOnClickOutside)
+        XCTAssertTrue(s.copyOnClickOutside)
         XCTAssertFalse(s.captureCursorScreenOnly)
+        XCTAssertTrue(s.rightCommandTap)
+        XCTAssertFalse(s.rightCommandTapIntroduced)
+        XCTAssertEqual(s.captureShortcutsDisplayName, "⇧⌘9 or right ⌘")
 
         s.hotKey = HotKeyCombo(keyCode: 20, modifiers: [.control, .option]) // ⌃⌥3
         s.lastColor = .blue
         s.lastSaveDirectory = URL(fileURLWithPath: "/tmp")
-        s.copyOnClickOutside = true
+        s.copyOnClickOutside = false
         s.captureCursorScreenOnly = true
+        s.rightCommandTap = false
+        s.rightCommandTapIntroduced = true
 
         let again = Settings(defaults: defaults)
         XCTAssertEqual(again.hotKey.displayString, "⌃⌥3")
         XCTAssertEqual(again.lastColor, .blue)
         XCTAssertEqual(again.lastSaveDirectory?.path, "/tmp")
-        XCTAssertTrue(again.copyOnClickOutside)
+        XCTAssertFalse(again.copyOnClickOutside)
         XCTAssertTrue(again.captureCursorScreenOnly)
+        XCTAssertFalse(again.rightCommandTap)
+        XCTAssertTrue(again.rightCommandTapIntroduced)
+        XCTAssertEqual(again.captureShortcutsDisplayName, "⌃⌥3")
     }
 
     func testRightOptionRemapNamesTheHotKey() {
