@@ -2,7 +2,6 @@
 
 # WiShot
 
-[![CI](https://github.com/new-wave-software/WiShot/actions/workflows/ci.yml/badge.svg)](https://github.com/new-wave-software/WiShot/actions/workflows/ci.yml)
 [![License: GPL v3](https://img.shields.io/badge/license-GPLv3-blue.svg)](LICENSE)
 
 A screenshot and annotation tool for macOS, written in Swift with no

@@ -33,3 +33,14 @@ DerivedData/
 docs/superpowers/
 .superpowers/
 CLAUDE.local.md
+
+# Firebase: project id, deploy cache and logs stay local (scripts/deploy-firebase.sh)
+.firebaserc
+.firebase/
+firebase-debug*.log
+# Never commit cloud credentials
+*service-account*.json
+*credentials*.json
+*.pem
+*.key
+.scan-allow.local

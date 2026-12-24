@@ -44,6 +44,19 @@ swift test                 # unit and offscreen UI tests
 at the Command Line Tools, run
 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift test`.
 
+GitHub Actions only publishes `site/` to GitHub Pages. Everything else runs
+on the maintainer's Mac:
+
+```bash
+./scripts/install-hooks.sh     # once per clone: secret scan on commit, scan + checks on push
+./scripts/check.sh             # local CI: secret scan, build, tests, bundle
+./scripts/scan-secrets.sh --all  # scan every tracked file for secrets and private data
+./scripts/deploy-firebase.sh   # deploy site/ to Firebase Hosting with your own `firebase login`
+```
+
+Signing identities, the notary profile and the Firebase project id live in the
+git-ignored `Config/Local.env`, never in the repository or in GitHub.
+
 A fresh clone builds ad-hoc signed with no setup. `make-dmg.sh` without
 `--dev` makes a release, which is always Developer ID signed and notarized; the
 README explains the two settings it needs.
